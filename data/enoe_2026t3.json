@@ -1,0 +1,8 @@
+{"fuente":"INEGI ENOE 2026 T3, microdatos SDEMT; residentes habituales 15-98 años, entrevista completa, ponderado fac_tri. Sureste = cve_mun 030,027,004,024,011 de Coahuila",
+"sureste":{"H":{"n":2648,"pob":480802,"pea":372413,"tpart":77.5,"ocup":356139,"man_ocup":150177,"n_man":836,"man_ingxh":80.7,"n_man_ing":635,"man_hrs":47.9,"man_formal_pct":94.2,"pnea":108389,"disp":5242,"n_disp":30,"pnea_por_motivo":{"estud":39024,"hogar":13020,"pension":43061,"incap":361,"otros":12923}},
+"M":{"n":2772,"pob":502742,"pea":210138,"tpart":41.8,"ocup":205046,"man_ocup":64926,"n_man":351,"man_ingxh":68.9,"n_man_ing":283,"man_hrs":45.8,"man_formal_pct":88.6,"pnea":292604,"disp":6744,"n_disp":37,"disp_hogar":5857,"pnea_por_motivo":{"estud":45007,"hogar":217827,"pension":23521,"incap":1149,"otros":5100}}},
+"coahuila":{"H":{"n":5947,"pob":1316100,"pea":958956,"tpart":72.9,"man_ocup":320735,"man_ingxh":73.4,"man_hrs":47.1,"man_formal_pct":90.1,"disp":29233,"n_disp":140,"disp_hogar":15106},
+"M":{"n":6328,"pob":1387370,"pea":628196,"tpart":45.3,"man_ocup":167377,"man_ingxh":62.5,"man_hrs":43.6,"man_formal_pct":81.2,"pnea":759174,"pnea_hogar":562471,"disp":46925,"n_disp":187,"disp_hogar":39544,"disp_30_59":25093}},
+"tpart_mujeres_sureste_por_hijos":{"0":47.5,"1-2":47.4,"3+":32.7},
+"tpart_mujeres_sureste_por_edad":{"15-24":28.2,"25-39":58.2,"40-59":49.5,"60+":14.8},
+"tpart_mujeres_sureste_por_econ":{"union_libre":44.1,"separada":52.8,"divorciada":65.7,"viuda":21.3,"casada":35.2,"soltera":50.9}}

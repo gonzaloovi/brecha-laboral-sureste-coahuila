@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brecha de género en el empleo industrial del sureste de Coahuila · CEDIL</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--c1:#151b2a;--c2:#354961;--c3:#6790a1;--c4:#d4e9e0;--ink:#151b2a;--muted:#4d5d70;--line:#dfe7e9;--bg:#f7faf9;--accent:#354961;--accent-soft:#d4e9e0;--grey:#b3c8d0;--red:#c8434f;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:var(--c1);color:#fff;padding:48px 24px 36px;border-bottom:6px solid var(--c3)}
+header .wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0 0 8px;font-size:2rem;line-height:1.2}
+header p{margin:0;color:var(--c4)}
+nav{position:sticky;top:0;z-index:2000;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 16px}
+nav a{white-space:nowrap;padding:12px 10px;color:var(--muted);text-decoration:none;font-size:.9rem;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--c3)}
+main{max-width:1040px;margin:0 auto;padding:8px 24px 64px}
+section{padding:36px 0 8px;border-bottom:1px solid var(--line)}
+h2{font-size:1.45rem;margin:0 0 12px;color:var(--c1);border-left:5px solid var(--c3);padding-left:10px}
+h3{font-size:1.05rem;margin:24px 0 8px}
+.lead{font-size:1.08rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.kpi{background:var(--c4);border:1px solid #c3ddd3;border-radius:10px;padding:16px}
+.kpi b{display:block;font-size:1.7rem;color:var(--c1)}
+.kpi span{color:var(--c2);font-size:.9rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
+.card h4{margin:0 0 4px;font-size:1rem}
+.card .sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.src{color:var(--muted);font-size:.78rem;margin-top:8px}
+.chartbox{position:relative;height:360px}
+.chartbox.tall{height:520px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--c2);color:#fff;font-weight:600;cursor:default}
+th.sortable{cursor:pointer}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700}
+.tablewrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.controls button,.controls select{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.controls button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#map{height:640px;border-radius:10px;border:1px solid var(--line)}
+.legend{background:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:12px;line-height:1.5}
+.legend i{display:inline-block;width:14px;height:12px;margin-right:6px;vertical-align:middle}
+.note{background:var(--c4);border:1px solid #c3ddd3;border-radius:8px;padding:10px 14px;font-size:.9rem}
+ol li,ul li{margin-bottom:6px}
+a{color:var(--c2)}
+footer{max-width:1040px;margin:0 auto;padding:24px;color:var(--muted);font-size:.85rem}
+@media (max-width:700px){header h1{font-size:1.5rem}#map{height:480px}.chartbox{height:300px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Brecha de género en el empleo industrial del sureste de Coahuila</h1>
+<p>CEDIL · Centro de Estudios y Divulgación para la Libertad AC · Datos al 30 de noviembre de 2026</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#resumen">Resumen</a><a href="#contratacion">Contratación</a><a href="#dinamica">Creación y pérdida</a><a href="#ramas">Ramas</a><a href="#salario">Salario</a><a href="#edad">Edad</a><a href="#barreras">Barreras</a><a href="#mapa">Mapa por colonias</a><a href="#implicaciones">Implicaciones</a><a href="#metodo">Método y fuentes</a>
+</div></nav>
+<main>
+
+<section id="resumen">
+<h2>Resumen ejecutivo</h2>
+<p class="lead">En el sureste de Coahuila (Saltillo, Ramos Arizpe, Arteaga, Parras y General Cepeda), la industria emplea a una mujer por cada dos hombres. La brecha se cerró lentamente entre 2019 y 2024, pero desde 2025 se estancó y las mujeres cargan con la mayor parte de los recortes.</p>
+<div class="kpis">
+<div class="kpi"><b>34.2 %</b><span>de los 195,430 empleos formales en la manufactura son de mujeres (oct 2026)</span></div>
+<div class="kpi"><b>63 %</b><span>de los empleos industriales perdidos en el último año eran de mujeres</span></div>
+<div class="kpi"><b>27 %</b><span>menos salario diario de cotización para las mujeres ($761 vs $1,042)</span></div>
+<div class="kpi"><b>44,770</b><span>mujeres fuera del mercado laboral en las 81 zonas (AGEB) prioritarias</span></div>
+</div>
+<ul>
+<li><b>Contratación:</b> la proporción de mujeres en el empleo industrial formal pasó de 30.4 % (2019) a 34.8 % (2024) y bajó a 34.2 % en 2026. Saltillo y Ramos Arizpe, con 92 % del empleo industrial de la región, están por debajo del resto de Coahuila (38 %).</li>
+<li><b>Recortes:</b> de octubre de 2025 a octubre de 2026 la región perdió 3,315 empleos industriales; 63 % eran de mujeres. En Saltillo los hombres ganaron 1,492 y las mujeres perdieron 388.</li>
+<li><b>Salario y puestos:</b> 52 % de las trabajadoras industriales gana entre 1 y 2 salarios mínimos (32 % de los hombres); la brecha salarial crece de 14 % a los 20-24 años a 38 % a los 50-54.</li>
+<li><b>Ramas cerradas:</b> maquinaria (21 % mujeres), metálicas básicas (22 %) y productos metálicos (24 %); plásticos, alimentos y eléctrico-electrónico rondan 45 %.</li>
+<li><b>Barrera principal:</b> solo 42 % de las mujeres del sureste participa en el mercado laboral (78 % de los hombres); 74 % de las inactivas se dedica al hogar.</li>
+<li><b>Por colonias:</b> las zonas con menos participación femenina están en el poniente y el sur de Saltillo, a pocos kilómetros de las plantas; lo que las separa del empleo es más la escolaridad y los cuidados que la distancia.</li>
+</ul>
+</section>
+
+<section id="contratacion">
+<h2>Brecha en contratación</h2>
+<p>Por cada mujer empleada en la industria formal del sureste hay casi dos hombres. La proporción de mujeres subió 4.4 puntos entre 2019 y 2024 y desde entonces retrocede.</p>
+<div class="card">
+<h4>Porcentaje de mujeres en el empleo formal de la manufactura</h4>
+<p class="sub">Elige qué comparar. Pasa el cursor sobre los puntos para ver las cifras.</p>
+<div class="controls" id="serieCtl">
+<button data-k="reg" class="on">Sureste vs resto de Coahuila</button><button data-k="mun">Por municipio</button>
+</div>
+<div class="chartbox"><canvas id="chSerie"></canvas></div>
+<p class="src">Fuente: IMSS, puestos de trabajo afiliados, diciembre 2019 a octubre 2026. Procesamiento propio.</p>
+</div>
+<div class="tablewrap"><table id="tblMun"></table></div>
+<p class="src">Censos Económicos 2023 incluye empleo formal e informal. En Parras y General Cepeda las fuentes difieren porque hay pocos empleos y el IMSS ubica el empleo en el municipio del registro patronal.</p>
+</section>
+
+<section id="dinamica">
+<h2>Creación y pérdida de empleo por sexo</h2>
+<p>Entre 2019 y 2025 las mujeres recibieron 56 % del empleo industrial nuevo del sureste (16,845 de 30,172 puestos netos). Desde 2025 la tendencia se invirtió: cuando la industria recorta, las mujeres pierden más.</p>
+<div class="card">
+<h4>Cambio neto de empleos formales en la manufactura del sureste</h4>
+<p class="sub">Diciembre a diciembre; la última barra compara octubre 2025 con octubre 2026.</p>
+<div class="chartbox"><canvas id="chNeta"></canvas></div>
+<p class="src">Fuente: IMSS. "Creación neta" es la diferencia entre el empleo de dos fechas, no el número de contrataciones.</p>
+</div>
+</section>
+
+<section id="ramas">
+<h2>Ramas industriales</h2>
+<p>Equipo de transporte y autopartes da 55 % del empleo industrial del sureste, y ahí las mujeres son 33 %. Las ramas metalmecánicas siguen casi cerradas para ellas.</p>
+<div class="card">
+<h4>Porcentaje de mujeres por rama, sureste</h4>
+<p class="sub">Octubre 2026 frente a diciembre 2019. Ramas con más de 1,300 empleos.</p>
+<div class="chartbox tall"><canvas id="chRamas"></canvas></div>
+<p class="src">Fuente: IMSS. En los Censos Económicos, las mujeres son 47 % del personal de autopartes en Arteaga, 35 % en Ramos Arizpe y 28 % en Saltillo; en maquinaria, 42 % en Ramos Arizpe y 13 % en Saltillo.</p>
+</div>
+</section>
+
+<section id="salario">
+<h2>Brecha salarial</h2>
+<p>Una trabajadora industrial del sureste cotiza en promedio $761 diarios y un trabajador $1,042: una brecha de 27 %, mayor que la del resto de Coahuila (22 %). La brecha se abre con la edad, señal de que las mujeres llegan menos a los puestos mejor pagados (es una foto de 2026 por grupos de edad, no la trayectoria de las mismas personas).</p>
+<div class="card">
+<h4>Salario diario promedio de cotización por edad y sexo, manufactura del sureste</h4>
+<p class="sub">Octubre 2026, pesos corrientes. El texto de cada punto incluye la brecha.</p>
+<div class="chartbox"><canvas id="chSalEdad"></canvas></div>
+<p class="src">Fuente: IMSS, salario base de cotización.</p>
+</div>
+<div class="tablewrap"><table id="tblSal"></table></div>
+<h3>Distribución por rango salarial</h3>
+<div class="tablewrap"><table id="tblRango"></table></div>
+</section>
+
+<section id="edad">
+<h2>Edad: las mujeres de 40 años y más</h2>
+<p>La edad no es donde se concentra la brecha de contratación: 36 % de las trabajadoras industriales tiene 40 años o más, una proporción parecida a la de los hombres (35 %).</p>
+<div class="card">
+<h4>Cambio neto del empleo industrial por edad y sexo, sureste, dic 2019 a dic 2025</h4>
+<p class="sub">El cambio neto mezcla contrataciones con el envejecimiento de quienes ya trabajaban: no prueba que se contrate a mujeres mayores, pero muestra que no se les expulsa.</p>
+<div class="chartbox"><canvas id="chNetaEdad"></canvas></div>
+<p class="src">Fuente: IMSS.</p>
+</div>
+</section>
+
+<section id="barreras">
+<h2>Barreras para entrar al empleo</h2>
+<p>La barrera más grande está antes de la fábrica: 58 % de las mujeres de 15 años o más del sureste no participa en el mercado laboral, y tres de cada cuatro de ellas se dedican al trabajo del hogar.</p>
+<div class="tablewrap"><table>
+<tr><th>Sureste, 3er trimestre 2026</th><th class="num">Mujeres</th><th class="num">Hombres</th></tr>
+<tr><td>Tasa de participación laboral</td><td class="num">41.8 %</td><td class="num">77.5 %</td></tr>
+<tr><td>Fuera del mercado laboral por dedicarse al hogar</td><td class="num">217,800 (74 %)</td><td class="num">13,000 (12 %)</td></tr>
+<tr><td>Ocupados en la manufactura</td><td class="num">64,900</td><td class="num">150,200</td></tr>
+<tr><td>Ingreso por hora en la manufactura</td><td class="num">$68.9</td><td class="num">$80.7</td></tr>
+<tr><td>Horas trabajadas por semana en la manufactura</td><td class="num">45.8</td><td class="num">47.9</td></tr>
+<tr><td>Empleo formal dentro de la manufactura</td><td class="num">88.6 %</td><td class="num">94.2 %</td></tr>
+</table></div>
+<ul>
+<li><b>Hijos:</b> participa 47 % de las mujeres sin hijos o con 1 o 2, y 33 % de las que tienen 3 o más.</li>
+<li><b>Estado conyugal:</b> participa 35 % de las casadas, 51 % de las solteras y 66 % de las divorciadas.</li>
+<li><b>Edad:</b> la participación es más alta entre los 25 y 39 años (58 %) y baja a 50 % entre los 40 y 59.</li>
+</ul>
+<p>En todo Coahuila hay unas 46,900 mujeres que quieren trabajar pero no buscan empleo (29,200 hombres); 84 % se dedica al hogar y 25,100 tienen entre 30 y 59 años.</p>
+<p class="src">Fuente: INEGI, ENOE, microdatos del 3er trimestre de 2026.</p>
+</section>
+
+<section id="mapa">
+<h2>Mapa: dónde viven las mujeres fuera del empleo</h2>
+<p>En ocho de cada diez colonias de la zona urbana del sureste, la participación laboral de las mujeres va de 40 % a 56 %. Las zonas con menos participación no están lejos de la industria: 77 % está a menos de 3 km de una planta de más de 250 trabajadores.</p>
+<div class="controls" id="mapCtl">
+<span style="color:var(--muted);font-size:.85rem">Colorear por:</span>
+<button data-v="tp_f" class="on">Participación de las mujeres</button>
+<button data-v="brecha_tp">Brecha de participación (H − M)</button>
+<button data-v="PE_INAC_F">Mujeres fuera del mercado laboral</button>
+<button data-v="GRAPROES_F">Escolaridad de las mujeres</button>
+<select id="mapMun"><option value="metro">Saltillo · Ramos Arizpe · Arteaga</option><option value="Parras">Parras</option><option value="General Cepeda">General Cepeda</option></select>
+</div>
+<div id="map"></div>
+<p class="src">Haz clic en una zona para ver sus datos. Triángulos oscuros: plantas manufactureras de 251 o más personas (DENUE, nov 2026). Contorno rojo: zonas prioritarias (20 % de AGEB con menor participación femenina); los números marcan las 10 colonias prioritarias. Fuente: INEGI, Censo 2020 por AGEB urbana y Marco Geoestadístico 2020.</p>
+<h3>Zonas prioritarias frente al resto</h3>
+<div class="tablewrap"><table>
+<tr><th>Promedio por AGEB</th><th class="num">Zonas prioritarias (81)</th><th class="num">Resto (323)</th></tr>
+<tr><td>Participación laboral de las mujeres</td><td class="num">40.1 %</td><td class="num">50.1 %</td></tr>
+<tr><td>Escolaridad promedio de las mujeres</td><td class="num">9.6 años</td><td class="num">11.1 años</td></tr>
+<tr><td>Hijos nacidos vivos por mujer</td><td class="num">2.19</td><td class="num">1.91</td></tr>
+<tr><td>Distancia mediana a una planta grande</td><td class="num">2.1 km</td><td class="num">1.5 km</td></tr>
+</table></div>
+<h3>Qué pesa más</h3>
+<p>Un modelo de regresión por AGEB (ponderado por el número de mujeres; explica 35 % de las diferencias) separa el efecto de cada factor:</p>
+<ul>
+<li><b>Escolaridad:</b> cada año adicional de escolaridad promedio de las mujeres se asocia con 1.7 puntos más de participación. Es el factor más fuerte.</li>
+<li><b>Distancia:</b> vivir a 8 km de una planta grande en vez de a 1 km se asocia con unos 3 puntos menos de participación. Pesa en las localidades lejanas: en las 6 AGEB a más de 10 km participa 34 % de las mujeres.</li>
+<li><b>Envejecimiento:</b> las colonias con más población de 60 años o más tienen menos participación femenina.</li>
+</ul>
+<h3>Colonias prioritarias</h3>
+<p class="sub" style="color:var(--muted)">Haz clic en los encabezados para ordenar. Se muestran las 20 primeras de 67; la lista completa está en <a href="data/zonas_prioritarias_por_colonia.csv">data/zonas_prioritarias_por_colonia.csv</a>.</p>
+<div class="tablewrap"><table id="tblPri"></table></div>
+<p class="src">El nombre de la colonia es el asentamiento más frecuente en el DENUE dentro de cada AGEB; conviene confirmarlo en campo.</p>
+</section>
+
+<section id="implicaciones">
+<h2>Implicaciones para el apoyo a las mujeres</h2>
+<ol>
+<li><b>Dónde: el poniente y el sur de Saltillo.</b> Las 81 AGEB prioritarias concentran 44,770 mujeres fuera del mercado laboral; las 10 primeras colonias suman unas 17,000 y están a menos de 3.5 km de alguna planta grande.</li>
+<li><b>Escolaridad, la palanca más clara.</b> En las zonas prioritarias las mujeres tienen 9.6 años de escolaridad (11.1 en el resto). Terminar secundaria o preparatoria y la capacitación técnica abren la entrada a la industria y el paso a puestos mejor pagados.</li>
+<li><b>Cuidados en la colonia.</b> Más hijos por mujer en las zonas prioritarias (2.19 vs 1.91) y caída de la participación con 3 hijos o más. Guarderías con horarios de turno dentro de esas colonias atacan la barrera que la cercanía a las plantas no resuelve.</li>
+<li><b>Vinculación con las ramas abiertas.</b> Plásticos, eléctrico-electrónico, alimentos y las autopartes de Arteaga tienen alrededor de 45 % de mujeres: puerta de entrada para bolsas de trabajo y convenios con plantas cercanas. La metalmecánica de Saltillo es donde conviene documentar la exclusión.</li>
+<li><b>Transporte en localidades lejanas.</b> En General Cepeda y parte de Parras, a más de 10 km de una planta grande, participa 34 % de las mujeres.</li>
+<li><b>Vigilancia de los recortes.</b> Los datos del IMSS se publican cada mes y permiten dar seguimiento por municipio.</li>
+</ol>
+<p>Un trabajo de campo breve en dos o tres colonias prioritarias permitiría confirmar cuál barrera pesa más en cada lugar. En una segunda etapa, una solicitud de transparencia al IMSS con las altas por sexo, edad, municipio y rama mediría la contratación directamente.</p>
+</section>
+
+<section id="metodo">
+<h2>Método, limitaciones y fuentes</h2>
+<ul>
+<li><b>IMSS</b> cuenta puestos de trabajo formales, no personas; el municipio es el del registro patronal. El salario es el salario base de cotización diario (tope de 25 UMA), en pesos corrientes.</li>
+<li><b>Creación neta</b> es la diferencia entre el empleo de dos fechas; las altas por sexo no están en los datos abiertos.</li>
+<li><b>Brechas salariales (27 % IMSS y 15 % ENOE):</b> el IMSS mide salario diario registrado de empleos formales; la ENOE mide ingreso por hora declarado e incluye empleo informal.</li>
+<li><b>ENOE:</b> muestra del sureste de unas 5,400 personas en un trimestre; las cifras de grupos pequeños se reportan para todo el estado.</li>
+<li><b>Censos Económicos:</b> datos de 2023, formales e informales; algunas celdas municipales son confidenciales.</li>
+<li><b>Mapa por AGEB:</b> Censo 2020 (lo más reciente a ese nivel), participación de mujeres de 12 años o más; se excluyeron AGEB con menos de 100 mujeres de 12+ o datos reservados. El modelo muestra asociaciones, no causas.</li>
+<li><b>General Cepeda</b> tiene menos de 200 empleos industriales formales; sus porcentajes son volátiles.</li>
+</ul>
+<h3>Fuentes</h3>
+<ul>
+<li><a href="https://datos.imss.gob.mx/group/asg">IMSS, datos abiertos de puestos de trabajo afiliados</a></li>
+<li><a href="https://www.inegi.org.mx/programas/ce/2024/">INEGI, Censos Económicos 2024</a></li>
+<li><a href="https://www.inegi.org.mx/programas/enoe/15ymas/">INEGI, Encuesta Nacional de Ocupación y Empleo</a></li>
+<li><a href="https://www.inegi.org.mx/programas/ccpv/2020/">INEGI, Censo de Población y Vivienda 2020</a> y Marco Geoestadístico 2020</li>
+<li><a href="https://www.inegi.org.mx/app/mapa/denue/">INEGI, DENUE</a></li>
+</ul>
+<p>Los datos procesados y los scripts del análisis están en la carpeta <a href="https://github.com/gonzaloovi/brecha-laboral-sureste-coahuila">del repositorio</a>.</p>
+</section>
+</main>
+<footer>CEDIL · Procesamiento propio de los microdatos y datos abiertos del IMSS e INEGI, consultados el 30 de noviembre de 2026.</footer>
+
+<script>
+const BLUE='#354961', GREY='#b3c8d0', fmt=n=>Number(n).toLocaleString('es-MX'), pct=n=>Number(n).toFixed(1)+' %';
+const MESES={'2019-12':'dic 2019','2020-12':'dic 2020','2021-12':'dic 2021','2022-12':'dic 2022','2023-12':'dic 2023','2024-12':'dic 2024','2025-10':'oct 2025','2025-12':'dic 2025','2026-10':'oct 2026'};
+const ORDER=['2019-12','2020-12','2021-12','2022-12','2023-12','2024-12','2025-12','2026-10'];
+const EDADES=['E2','E3','E4','E5','E6','E7','E8','E9','E10'];
+Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
+Chart.defaults.color='#4d5d70';
+
+function table(el, head, rows, opts={}){
+  const t=document.getElementById(el);
+  t.innerHTML='<tr>'+head.map((h,i)=>`<th class="${(opts.num||[]).includes(i)?'num ':''}${opts.sort?'sortable':''}" data-i="${i}">${h}</th>`).join('')+'</tr>'+
+    rows.map(r=>`<tr class="${r._cls||''}">`+r.map((c,i)=>`<td class="${(opts.num||[]).includes(i)?'num':''}">${c}</td>`).join('')+'</tr>').join('');
+}
+
+fetch('data/imss_resultados.json').then(r=>r.json()).then(D=>{
+  // --- Serie
+  let serieChart;
+  const SUR={};
+  D.serie_mun.forEach(r=>{ if(!SUR[r.mes]) SUR[r.mes]={M:0,total:0}; SUR[r.mes].M+=r.M; SUR[r.mes].total+=r.total; });
+  function drawSerie(k){
+    let ds;
+    if(k==='reg'){
+      const sur=D.serie_reg.filter(r=>r.region==='Sureste'), res=D.serie_reg.filter(r=>r.region==='Resto de Coahuila');
+      const get=(arr,m)=>{const r=arr.find(x=>x.mes===m); return r?+(100*r.M/r.total).toFixed(1):null};
+      ds=[{label:'Sureste',data:ORDER.map(m=>get(sur,m)),borderColor:BLUE,backgroundColor:BLUE,borderWidth:3,tension:.2},
+          {label:'Resto de Coahuila',data:ORDER.map(m=>get(res,m)),borderColor:GREY,backgroundColor:GREY,borderWidth:2,tension:.2}];
+    } else {
+      const muns=['Saltillo','Ramos Arizpe','Arteaga','Parras','General Cepeda'], cols=['#151b2a','#354961','#6790a1','#9ebdc0','#b9a77a'];
+      ds=muns.map((m,i)=>({label:m,data:ORDER.map(me=>{const r=D.serie_mun.find(x=>x.mun===m&&x.mes===me); return r?+(100*r.M/r.total).toFixed(1):null}),borderColor:cols[i],backgroundColor:cols[i],borderWidth:m==='General Cepeda'?1:2.5,borderDash:m==='General Cepeda'?[4,4]:[],tension:.2}));
+    }
+    ds.push({label:'Paridad (50 %)',data:ORDER.map(()=>50),borderColor:'#999',borderDash:[6,6],borderWidth:1,pointRadius:0});
+    if(serieChart) serieChart.destroy();
+    serieChart=new Chart(document.getElementById('chSerie'),{type:'line',data:{labels:ORDER.map(m=>MESES[m]),datasets:ds},
+      options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{min:20,max:55,ticks:{callback:v=>v+' %'}}},
+      plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${pct(c.parsed.y)}`}}}}});
+  }
+  drawSerie('reg');
+  document.querySelectorAll('#serieCtl button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#serieCtl button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawSerie(b.dataset.k)});
+
+  // tabla municipal
+  const ce={'Ramos Arizpe':36.7,'Saltillo':31.7,'Arteaga':46.7,'Parras':25.5,'General Cepeda':50.7};
+  const muns=['Ramos Arizpe','Saltillo','Arteaga','Parras','General Cepeda'];
+  const rows=muns.map(m=>{const a=D.serie_mun.find(x=>x.mun===m&&x.mes==='2026-10'), b=D.serie_mun.find(x=>x.mun===m&&x.mes==='2019-12'); return [m,fmt(a.total),fmt(a.M),pct(100*a.M/a.total),pct(100*b.M/b.total),pct(ce[m])]});
+  const s=D.serie_reg.find(x=>x.region==='Sureste'&&x.mes==='2026-10'), s0=D.serie_reg.find(x=>x.region==='Sureste'&&x.mes==='2019-12');
+  const tr=['Sureste',fmt(s.total),fmt(s.M),pct(100*s.M/s.total),pct(100*s0.M/s0.total),'35.8 %']; tr._cls='total'; rows.push(tr);
+  table('tblMun',['Municipio','Empleo industrial formal, oct 2026','Mujeres','% mujeres oct 2026','% mujeres dic 2019','% mujeres Censos Económicos 2023'],rows,{num:[1,2,3,4,5]});
+
+  // --- Neta
+  const per=D.neta_anual_sureste.map(r=>r.periodo.replace('20','').replace('-20','-')).concat(['oct 25-oct 26']);
+  const last=D.neta_oct25_oct26_reg.find(r=>r.region==='Sureste');
+  new Chart(document.getElementById('chNeta'),{type:'bar',data:{labels:D.neta_anual_sureste.map(r=>r.periodo).concat(['oct 2025-oct 2026']),
+    datasets:[{label:'Mujeres',data:D.neta_anual_sureste.map(r=>r.M).concat([last.M]),backgroundColor:BLUE},{label:'Hombres',data:D.neta_anual_sureste.map(r=>r.H).concat([last.H]),backgroundColor:GREY}]},
+    options:{maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>fmt(v)}}},plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y>0?'+':''}${fmt(c.parsed.y)} empleos`}}}}});
+
+  // --- Ramas
+  const ram=D.ramas_sureste_2026_10.filter(r=>r.total>1300).sort((a,b)=>b.pct_M-a.pct_M);
+  new Chart(document.getElementById('chRamas'),{type:'bar',data:{labels:ram.map(r=>r.rama),datasets:[
+    {label:'Oct 2026',data:ram.map(r=>r.pct_M),backgroundColor:ram.map(r=>r.sec2==='38'?'#151b2a':'#6790a1')},
+    {label:'Dic 2019',data:ram.map(r=>D.ramas_sureste_2019_pctM[r.sec2]),backgroundColor:'#d4e9e0'}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{min:0,max:60,ticks:{callback:v=>v+' %'}}},
+    plugins:{tooltip:{callbacks:{label:c=>{const r=ram[c.dataIndex]; return c.datasetIndex===0?`2026: ${pct(r.pct_M)} (${fmt(r.M)} de ${fmt(r.total)} empleos)`:`2019: ${pct(c.parsed.x)}`}}}}}});
+
+  // --- Salario por edad
+  const se=EDADES.map(e=>D.salario_edad_sureste_2026.find(r=>r.edad===e));
+  const eg=EDADES.map(e=>D.edad_sureste_2026_10.find(r=>r.edad===e).grupo);
+  new Chart(document.getElementById('chSalEdad'),{type:'line',data:{labels:eg,datasets:[
+    {label:'Mujeres',data:se.map(r=>r.M),borderColor:BLUE,backgroundColor:BLUE,borderWidth:3,tension:.2},
+    {label:'Hombres',data:se.map(r=>r.H),borderColor:GREY,backgroundColor:GREY,borderWidth:2,tension:.2}]},
+    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y:{ticks:{callback:v=>'$'+fmt(v)}}},
+    plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: $${fmt(c.parsed.y.toFixed(0))} diarios`,footer:it=>`Brecha: ${pct(se[it[0].dataIndex].brecha_pct)}`}}}}});
+  const sm=['Ramos Arizpe','Saltillo','Arteaga','Parras'].map(m=>{const r=D.salario_mun_2026.find(x=>x.mun===m); return [m,'$'+fmt(r.M.toFixed(0)),'$'+fmt(r.H.toFixed(0)),pct(r.brecha_pct)]});
+  const sr=D.salario_reg_2026; const a1=sr.find(r=>r.region==='Sureste'), a2=sr.find(r=>r.region==='Resto de Coahuila');
+  const t1=['Sureste','$'+fmt(a1.M.toFixed(0)),'$'+fmt(a1.H.toFixed(0)),pct(a1.brecha_pct)]; t1._cls='total';
+  sm.push(t1, ['Resto de Coahuila','$'+fmt(a2.M.toFixed(0)),'$'+fmt(a2.H.toFixed(0)),pct(a2.brecha_pct)]);
+  table('tblSal',['Municipio','Salario diario de las mujeres','Salario diario de los hombres','Brecha'],sm,{num:[1,2,3]});
+  const lab={'2) 1-2 SM':'De 1 a 2','3) 2-3 SM':'De 2 a 3','4) 3-5 SM':'De 3 a 5','5) Más de 5 SM':'Más de 5'};
+  table('tblRango',['Rango salarial (veces el salario mínimo)','% de las trabajadoras','% de los trabajadores','Mujeres dentro del rango'],
+    D.rango_sal_sureste_2026.filter(r=>lab[r.b]).map(r=>[lab[r.b],pct(r.dist_M),pct(r.dist_H),pct(r.pct_M)]),{num:[1,2,3]});
+
+  // --- Neta por edad
+  const ne=EDADES.map(e=>D.neta_edad_sureste_2019_2025.find(r=>r.edad===e));
+  new Chart(document.getElementById('chNetaEdad'),{type:'bar',data:{labels:ne.map(r=>r.grupo),datasets:[
+    {label:'Mujeres',data:ne.map(r=>r.M),backgroundColor:BLUE},{label:'Hombres',data:ne.map(r=>r.H),backgroundColor:GREY}]},
+    options:{maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>fmt(v)}}},plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y>0?'+':''}${fmt(c.parsed.y)} empleos`}}}}});
+});
+
+// --- Tabla de colonias prioritarias (ordenable)
+fetch('data/zonas_prioritarias_por_colonia.csv').then(r=>r.text()).then(txt=>{
+  const lines=txt.replace(/^﻿/,'').trim().split('\n');
+  const parse=l=>{const out=[];let cur='',q=false;for(const ch of l){if(ch==='"'){q=!q}else if(ch===','&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out};
+  let rows=lines.slice(1).map(parse).map(c=>({lugar:+c[0],col:c[1],mun:c[2],n:+c[3],tp:+c[4],inac:+c[5],esc:+c[6],d1:+c[7],d2:+c[8]})).slice(0,20);
+  const head=[['lugar','#'],['col','Colonia (aproximada)'],['n','AGEB'],['tp','Participación mujeres'],['inac','Mujeres fuera del mercado laboral'],['esc','Escolaridad (años)'],['d1','Distancia a planta grande (km)']];
+  let key='lugar',asc=true;
+  function draw(){
+    rows.sort((a,b)=>{const x=a[key],y=b[key];return (typeof x==='string'?x.localeCompare(y):x-y)*(asc?1:-1)});
+    const t=document.getElementById('tblPri');
+    t.innerHTML='<tr>'+head.map(([k,h],i)=>`<th class="sortable ${i>1?'num':''}" data-k="${k}">${h}${k===key?(asc?' ▲':' ▼'):''}</th>`).join('')+'</tr>'+
+      rows.map(r=>`<tr><td>${r.lugar}</td><td>${r.col}</td><td class="num">${r.n}</td><td class="num">${pct(r.tp)}</td><td class="num">${fmt(r.inac)}</td><td class="num">${r.esc.toFixed(1)}</td><td class="num">${r.d1===r.d2?r.d1.toFixed(1):r.d1.toFixed(1)+'–'+r.d2.toFixed(1)}</td></tr>`).join('');
+    t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(k===key) asc=!asc; else {key=k; asc=(k==='lugar'||k==='col'||k==='tp'||k==='esc'||k==='d1')} draw()});
+  }
+  draw();
+});
+
+// --- Mapa
+const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.25});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:18}).addTo(map);
+const SCALES={
+  tp_f:{label:'Participación de las mujeres',bins:[40,44,48,52],cols:['#151b2a','#354961','#6790a1','#9ebdc0','#d4e9e0'],f:v=>pct(v),names:['Menos de 40 %','40 a 44 %','44 a 48 %','48 a 52 %','52 % o más']},
+  brecha_tp:{label:'Brecha de participación (puntos)',bins:[22,26,30,34],cols:['#d4e9e0','#9ebdc0','#6790a1','#354961','#151b2a'],f:v=>v.toFixed(1)+' pts',names:['Menos de 22','22 a 26','26 a 30','30 a 34','34 o más']},
+  PE_INAC_F:{label:'Mujeres fuera del mercado laboral',bins:[300,500,700,1000],cols:['#d4e9e0','#9ebdc0','#6790a1','#354961','#151b2a'],f:v=>fmt(v),names:['Menos de 300','300 a 500','500 a 700','700 a 1,000','1,000 o más']},
+  GRAPROES_F:{label:'Escolaridad promedio de las mujeres (años)',bins:[9,10,11,12],cols:['#151b2a','#354961','#6790a1','#9ebdc0','#d4e9e0'],f:v=>v.toFixed(1)+' años',names:['Menos de 9','9 a 10','10 a 11','11 a 12','12 o más']}
+};
+let geo,cur='tp_f',legend,data;
+const colorOf=(v,s)=>{const S=SCALES[s];let i=0;while(i<S.bins.length&&v>=S.bins[i])i++;return S.cols[i]};
+function style(f){return{fillColor:colorOf(f.properties[cur],cur),fillOpacity:.85,color:f.properties.prioritaria?'#c8434f':'#fff',weight:f.properties.prioritaria?2:.4}}
+function popup(p){return `<b>${p.colonia||'AGEB '+p.CVEGEO}</b><br>${p.mun} · AGEB ${p.CVEGEO}${p.lugar?`<br><b>Colonia prioritaria #${p.lugar}</b>`:p.prioritaria?'<br><b>Zona prioritaria</b>':''}<hr style="border:0;border-top:1px solid #ddd">
+Participación mujeres: <b>${pct(p.tp_f)}</b><br>Participación hombres: ${pct(p.tp_m)}<br>Mujeres fuera del mercado laboral: ${fmt(p.PE_INAC_F)}<br>Escolaridad de las mujeres: ${p.GRAPROES_F.toFixed(1)} años<br>Hijos nacidos vivos por mujer: ${p.PROM_HNV.toFixed(2)}<br>Distancia a planta de 251+: ${p.dist_km.toFixed(1)} km`}
+function drawLegend(){ if(legend) legend.remove(); legend=L.control({position:'bottomright'}); legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');const S=SCALES[cur];d.innerHTML=`<b>${S.label}</b><br>`+S.names.map((n,i)=>`<i style="background:${S.cols[i]}"></i>${n}`).join('<br>')+`<br><i style="background:#fff;border:2px solid #c8434f"></i>Zona prioritaria<br><span style="color:#151b2a">▲</span> Planta de 251+ personas`;return d}; legend.addTo(map)}
+fetch('data/ageb_sureste.geojson').then(r=>r.json()).then(g=>{
+  data=g;
+  geo=L.geoJSON(g,{style,onEachFeature:(f,l)=>{l.bindPopup(popup(f.properties));l.on('mouseover',()=>l.setStyle({weight:3,color:'#ffffff'}));l.on('mouseout',()=>geo.resetStyle(l))}}).addTo(map);
+  // números de colonias prioritarias
+  const done={};
+  g.features.filter(f=>f.properties.lugar).forEach(f=>{const n=f.properties.lugar; if(done[n]) return; done[n]=1;
+    const c=L.geoJSON(f).getBounds().getCenter();
+    L.marker(c,{icon:L.divIcon({className:'',html:`<div style="background:#fff;border:1.5px solid #151b2a;border-radius:50%;width:22px;height:22px;line-height:19px;text-align:center;font-weight:700;font-size:12px">${n}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip(f.properties.colonia);
+  });
+  fitMun('metro'); drawLegend();
+});
+fetch('data/plantas_251mas_sureste.geojson').then(r=>r.json()).then(p=>{
+  L.geoJSON(p,{pointToLayer:(f,ll)=>L.marker(ll,{icon:L.divIcon({className:'',html:'<div style="color:#151b2a;font-size:10px;line-height:10px;text-shadow:0 0 2px #fff,0 0 2px #fff">▲</div>',iconSize:[10,10],iconAnchor:[5,5]})}),
+    onEachFeature:(f,l)=>l.bindPopup(`<b>${f.properties.NOM_ESTAB}</b><br>${f.properties.NOMBRE_ACT}<br>${f.properties.PER_OCU} · ${f.properties.MUNICIPIO}`)}).addTo(map);
+});
+function fitMun(m){ if(!data) return; const near=f=>{const c=L.geoJSON(f).getBounds().getCenter();return Math.abs(c.lat-25.47)<0.2&&Math.abs(c.lng+100.95)<0.2};
+  const fs=data.features.filter(f=>m==='metro'?['Saltillo','Ramos Arizpe','Arteaga'].includes(f.properties.mun)&&near(f):f.properties.mun===m); map.fitBounds(L.geoJSON({type:'FeatureCollection',features:fs}).getBounds(),{padding:[10,10]}); }
+document.getElementById('mapMun').onchange=e=>fitMun(e.target.value);
+document.querySelectorAll('#mapCtl button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mapCtl button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=b.dataset.v;geo.setStyle(style);drawLegend()});
+</script>
+</body>
+</html>
