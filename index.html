@@ -343,7 +343,7 @@ fetch('data/zonas_prioritarias_por_colonia.csv').then(r=>r.text()).then(txt=>{
 
 // --- Mapa
 const map=L.map('map',{scrollWheelZoom:false,zoomSnap:0.25});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:18}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Mapa base &copy; Esri, HERE, Garmin, &copy; OpenStreetMap',maxZoom:16}).addTo(map);
 const SCALES={
   tp_f:{label:'Participación de las mujeres',bins:[40,44,48,52],cols:['#151b2a','#354961','#6790a1','#9ebdc0','#d4e9e0'],f:v=>pct(v),names:['Menos de 40 %','40 a 44 %','44 a 48 %','48 a 52 %','52 % o más']},
   brecha_tp:{label:'Brecha de participación (puntos)',bins:[22,26,30,34],cols:['#d4e9e0','#9ebdc0','#6790a1','#354961','#151b2a'],f:v=>v.toFixed(1)+' pts',names:['Menos de 22','22 a 26','26 a 30','30 a 34','34 o más']},
